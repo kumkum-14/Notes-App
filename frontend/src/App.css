@@ -1,144 +1,235 @@
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
 .App {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding: 20px;
-    background-color: #f7f7f7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #f7f7f7;
 }
 
 .dark {
-    background-color: #121212;
-    color: white;
+  background-color: #121212;
+  color: white;
 }
 
 .top-bar {
-    width: 100%;
-    max-width: 900px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
 .top-right {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
-.icon-btn, .add-btn, .close-btn {
-    padding: 6px 12px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 14px;
+.icon-btn, .add-btn, .close-btn, .logout-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
 }
 
-.icon-btn {
-    background-color: #007bff;
-    color: white;
-}
+.icon-btn { background-color: #007bff; color: white; }
+.icon-btn:hover { background-color: #0056b3; }
 
-.icon-btn:hover {
-    background-color: #0056b3;
-}
+.add-btn { background-color: #28a745; color: white; }
+.add-btn:hover { background-color: #1e7e34; }
 
-.add-btn {
-    background-color: #28a745;
-    color: white;
-}
-
-.add-btn:hover {
-    background-color: #1e7e34;
-}
+.logout-btn { background-color: #dc3545; color: white; }
+.logout-btn:hover { background-color: #b52a37; }
 
 .filter-row {
-    width: 100%;
-    max-width: 900px;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 20px;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .filter-row input, .filter-row select {
-    padding: 8px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }
 
 .dark .filter-row input, .dark .filter-row select {
-    background-color: #333;
-    color: white;
-    border: 1px solid #555;
+  background-color: #333;
+  color: white;
+  border: 1px solid #555;
 }
 
 .notes-container {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 900px;
 }
 
 .note-card {
-    border: 1px solid #ccc;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    background-color: white;
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background-color: white;
 }
 
 .dark .note-card {
-    background-color: #1e1e1e;
-    border: 1px solid #444;
+  background-color: #1e1e1e;
+  border: 1px solid #444;
 }
 
-/* Modal styles */
+/* Modal */
 .modal-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0,0,0,0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
 }
 
 .modal-content {
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    width: 90%;
-    max-width: 500px;
-    position: relative;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
 }
 
-.dark .modal-content {
-    background-color: #1e1e1e;
-    color: white;
-}
+.dark .modal-content { background-color: #1e1e1e; color: white; }
 
 .close-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background-color: #dc3545;
-    color: white;
+  position: absolute; top: 10px; right: 10px;
+  background-color: #dc3545; color: white;
+}
+.close-btn:hover { background-color: #b52a37; }
+
+/* Auth screens */
+.auth-wrapper {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 40px;
 }
 
-.close-btn:hover {
-    background-color: #b52a37;
+.auth-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
 }
+
+.dark .auth-card {
+  background: #1e1e1e;
+  box-shadow: 0 6px 24px rgba(255,255,255,0.05);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.dark .auth-form input {
+  background-color: #333;
+  color: white;
+  border: 1px solid #555;
+}
+
+.auth-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.auth-form button:hover { background-color: #0056b3; }
+
+.auth-switch {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: #007bff;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.link-btn:hover { text-decoration: underline; }
+
+.auth-error {
+  background: #ffebe9;
+  color: #c62828;
+  border: 1px solid #f5c2c7;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.auth-success {
+  background: #e9f7ef;
+  color: #1b5e20;
+  border: 1px solid #c8e6c9;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Note form inside modal */
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-form input, .note-form textarea {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dark .note-form input, .dark .note-form textarea {
+  background-color: #333;
+  color: white;
+  border: 1px solid #555;
+}
+
+.note-form button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.note-form button:hover { background-color: #1e7e34; }
